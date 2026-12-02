@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé — Algorithmique & Python (STIC-L1)</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--tx:#1d2433;--mu:#5d6780;--bd:#dde3ef;--ac:#3776ab;--ac2:#c99a00;--cb:#0f1b2d;--ct:#e6edf7;--ok:#e8f5ee;--okb:#2e9d63;--wa:#fff4e0;--wab:#e08a00;--no:#fdeaea;--nob:#d64545;--nv:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-t="l"]){--bg:#0d1420;--card:#152033;--tx:#e6ecf7;--mu:#9aa8c4;--bd:#26344d;--ac:#6cb0ea;--ac2:#ffd343;--cb:#08101c;--ct:#dbe6f6;--ok:#12301f;--okb:#3fbf7f;--wa:#35290d;--wab:#f0a62a;--no:#3a1717;--nob:#f06a6a;--nv:#101a2b}}
+:root[data-t="d"]{--bg:#0d1420;--card:#152033;--tx:#e6ecf7;--mu:#9aa8c4;--bd:#26344d;--ac:#6cb0ea;--ac2:#ffd343;--cb:#08101c;--ct:#dbe6f6;--ok:#12301f;--okb:#3fbf7f;--wa:#35290d;--wab:#f0a62a;--no:#3a1717;--nob:#f06a6a;--nv:#101a2b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:0;z-index:9;background:var(--nv);border-bottom:1px solid var(--bd);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;align-items:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mu);font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--bd)}
+nav a:hover{color:var(--ac);border-color:var(--ac)}
+nav button{margin-left:auto;background:none;border:1px solid var(--bd);color:var(--tx);border-radius:99px;padding:6px 10px;cursor:pointer}
+header{padding:48px 20px 36px;text-align:center;background:linear-gradient(135deg,#306998,#1b3a5c 60%,#2a4f7a);color:#fff}
+header h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}header h1 span{color:#ffd343}
+header p{margin:4px 0;opacity:.88}
+main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:24px;margin:28px 0;box-shadow:0 2px 10px #0000000d}
+.tag{display:inline-block;background:var(--ac);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;letter-spacing:.5px}
+.obj{color:var(--mu);font-style:italic;margin:4px 0 8px}
+h2{margin:6px 0 4px;font-size:27px;border-bottom:3px solid var(--ac2);padding-bottom:8px}
+h3{margin:28px 0 8px;color:var(--ac);font-size:19px}h3:before{content:"▍";color:var(--ac2);margin-right:4px}
+h4{margin:14px 0 4px;font-size:15px}
+p{margin:8px 0}code{font-family:ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--bd);padding:1px 6px;border-radius:5px;font-size:.88em}
+pre{background:var(--cb);color:var(--ct);padding:14px 16px;border-radius:10px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Consolas,monospace;margin:10px 0;border-left:4px solid var(--ac2)}
+pre.al{border-left-color:var(--ac)}pre b{color:#ffd343;font-weight:600}pre i{color:#7f93b3;font-style:normal}
+.n,.w,.e{border-left:4px solid;border-radius:8px;padding:10px 14px;margin:12px 0}
+.n{background:var(--ok);border-color:var(--okb)}.w{background:var(--wa);border-color:var(--wab)}.e{background:var(--no);border-color:var(--nob)}
+.n:before{content:"✔ À retenir — ";font-weight:700}.w:before{content:"⚠ Attention — ";font-weight:700}.e:before{content:"✖ Erreur — ";font-weight:700}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.g>div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}.g>div>b{color:var(--ac)}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--ac);color:#fff}tr:nth-child(even) td{background:var(--bg)}
+ol.st{counter-reset:s;list-style:none;padding:0}ol.st li{counter-increment:s;margin:8px 0;padding-left:42px;position:relative}
+ol.st li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ac2);color:#222;font-weight:700;display:grid;place-items:center}
+ul{padding-left:22px}li{margin:3px 0}
+.ex{background:var(--bg);border:1px dashed var(--ac);border-radius:12px;padding:6px 16px;margin-top:20px}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:10px 0 40px}
+@media(min-width:1100px){nav{position:fixed;left:0;top:0;bottom:0;width:230px;flex-direction:column;align-items:stretch;border:0;border-right:1px solid var(--bd);padding:18px 12px;overflow-y:auto}nav a{border-radius:10px}nav button{margin:10px 0 0}header,main,footer{margin-left:230px}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#guide">🛠 Guide Python</a><a href="#c1">Ch.1 Séquentiel</a><a href="#c2">Ch.2 Contrôle</a><a href="#c3">Ch.3 Chaînes</a><a href="#c4">Ch.4 Données</a><a href="#c5">Ch.5 Fonctions</a><a href="#c6">Ch.6 Fichiers</a>
+<button onclick="var r=document.documentElement,d=r.dataset.t!=='d'&&!(matchMedia('(prefers-color-scheme:dark)').matches&&r.dataset.t!=='l');r.dataset.t=d?'d':'l'" title="Thème">🌗</button>
+</nav>
+<header>
+<h1>Algorithmique & <span>Python</span></h1>
+<p>Résumé complet du cours — STIC-L1 · Semestre 1</p>
+<p>Enseignante : Afef Mabrouk</p>
+</header>
+<main>
+
+<section id="guide">
+<span class="tag">GUIDE</span>
+<h2>Installation et première utilisation de Python</h2>
+<p class="obj">Installer Python et VS Code, vérifier, créer un premier programme et l’exécuter depuis le terminal.</p>
+<h3>Python, c’est quoi ?</h3>
+<p>Python est un langage de programmation. Un programme est enregistré dans un fichier d’extension <code>.py</code> (ex : <code>main.py</code>).</p>
+<div class="g"><div><b>Python</b><br>Le langage et l’interpréteur qui exécute les programmes.</div><div><b>VS Code</b><br>L’éditeur dans lequel on écrit le code.</div><div><b>Terminal</b><br>Fenêtre de commandes, ex : <code>python main.py</code>.</div></div>
+<p>Avant de commencer : fermez les anciens environnements ou installations incomplètes ; utilisez une installation récente de Python 3.</p>
+<h3>Installation sous Windows</h3>
+<ol class="st">
+<li><b>Télécharger</b> la version stable sur <code>python.org/downloads</code>.</li>
+<li><b>Lancer l’installation</b> : sur la 1re fenêtre, cochez « Add python.exe to PATH » <u>avant</u> « Install Now ».</li>
+<li><b>Vérifier</b> dans PowerShell ou CMD :</li></ol>
+<pre>python --version
+<i># sinon :</i>
+py --version</pre>
+<p>Une version doit apparaître (ex : <code>Python 3.14.5</code>).</p>
+<h3>Installation sous macOS</h3>
+<p>Téléchargez le paquet officiel sur <code>python.org/downloads/macos/</code>, puis dans Terminal :</p>
+<pre>python3 --version</pre>
+<h3>VS Code et extension Python</h3>
+<ol class="st"><li>Télécharger VS Code sur <code>code.visualstudio.com</code> et installer avec les options par défaut.</li><li>Icône <b>Extensions</b> (barre de gauche) → rechercher « Python » → installer l’extension publiée par <b>Microsoft</b> (exécution, détection d’erreurs, autocomplétion).</li></ol>
+<h3>Premier projet</h3>
+<ol class="st"><li>Créer un dossier facile à retrouver : <code>Documents\atelier_python</code>.</li><li><b>File → Open Folder</b> et sélectionner ce dossier.</li><li>Créer le fichier <code>main.py</code> et écrire le code ci-dessous.</li><li>Enregistrer : <code>Ctrl+S</code> (Windows) / <code>Cmd+S</code> (macOS).</li></ol>
+<pre>print("Bonjour, je découvre Python !")</pre>
+<h3>Exécuter le programme</h3>
+<div class="g"><div><b>Méthode 1 — VS Code</b><br>Bouton ▶ Run / Exécuter en haut à droite de l’éditeur.</div><div><b>Méthode 2 — Terminal</b><br><b>Terminal → New Terminal</b> (dans le dossier du projet), puis :<br><code>python main.py</code> (Windows)<br><code>python3 main.py</code> (macOS)</div></div>
+<p><b>Chemin général :</b> écrire le code → enregistrer le <code>.py</code> → exécuter → voir le résultat dans le terminal.</p>
+<h3>Comprendre <code>print("Bonjour")</code></h3>
+<ul><li><code>print</code> est une fonction Python ; les parenthèses contiennent ce qu’on veut afficher ;</li><li>le texte entre guillemets est une chaîne de caractères ;</li><li>Python exécute l’instruction et affiche le résultat dans le terminal.</li></ul>
+<h3>Variables et saisie</h3>
+<pre>nom = "Adem"
+age = 19
+print(nom)
+print(age)
+
+nom = input("Quel est ton nom ? ")
+print("Bonjour", nom)</pre>
+<p>Une variable est une donnée à laquelle on donne un nom. <code>input</code> demande une information à l’utilisateur : le programme attend la saisie puis continue.</p>
+<h3>Organisation conseillée pour l’atelier</h3>
+<ol class="st"><li>Installer Python.</li><li>Vérifier <code>python --version</code> ou <code>python3 --version</code>.</li><li>Installer VS Code.</li><li>Installer l’extension Python de Microsoft.</li><li>Créer un dossier <code>atelier_python</code>.</li><li>Créer <code>main.py</code>.</li><li>Écrire un premier <code>print()</code>.</li><li>Exécuter le programme.</li><li>Faire quelques exercices simples sur les variables et <code>input()</code>.</li></ol>
+<h3>Problèmes fréquents</h3>
+<div class="t"><table><tr><th>Problème</th><th>Solution</th></tr>
+<tr><td>« python n’est pas reconnu » (Windows)</td><td>Essayer <code>py --version</code> ; vérifier l’option « Add python.exe to PATH » ou réinstaller.</td></tr>
+<tr><td>« python3 command not found » (macOS)</td><td>Vérifier l’installation depuis python.org, fermer et rouvrir Terminal.</td></tr>
+<tr><td>VS Code ne reconnaît pas Python</td><td>Installer l’extension Microsoft et sélectionner l’interpréteur proposé.</td></tr>
+<tr><td><code>main.py</code> ne s’exécute pas</td><td>Vérifier le nom/l’enregistrement du fichier et que le terminal est dans le bon dossier.</td></tr>
+<tr><td><code>ModuleNotFoundError</code></td><td>Module non installé dans l’environnement utilisé : ne pas installer au hasard, vérifier d’abord le module et l’interpréteur.</td></tr></table></div>
+<div class="n"><code>.py</code> = fichier Python · VS Code = éditeur · terminal = lancer les commandes · <code>python --version</code> / <code>python3 --version</code> = vérifier · <code>python main.py</code> = exécuter.</div>
+<div class="ex"><h4>Mini-exercice de validation</h4><p>Programme qui demande le prénom et l’âge de l’utilisateur puis affiche un message avec ces informations.</p></div>
+</section>
+
+<section id="c1">
+<span class="tag">CHAPITRE 1</span>
+<h2>Algorithme séquentiel simple</h2>
+<p class="obj">Rappeler ce qu’est un algorithme et se familiariser avec l’environnement Python.</p>
+<h3>1. Introduction</h3>
+<p>Un <b>algorithme</b> est une suite finie et ordonnée d’instructions permettant de résoudre un problème donné en un temps fini. Il transforme des <b>données d’entrée</b> en <b>données de sortie</b> (ex : recette de cuisine, notice de montage, itinéraire).</p>
+<div class="g"><div><b>1. Finitude</b><br>Se termine après un nombre fini d’étapes.</div><div><b>2. Précision</b><br>Instructions claires, sans ambiguïté.</div><div><b>3. Généralité</b><br>Résout une classe de problèmes.</div><div><b>4. Effectivité</b><br>Chaque instruction est exécutable.</div><div><b>5. Déterminisme</b><br>L’instruction suivante est toujours la même pour un état donné.</div></div>
+<h4>Étapes de résolution d’un problème</h4>
+<ol class="st"><li><b>Analyse</b> : comprendre l’énoncé, identifier entrées/sorties.</li><li><b>Conception</b> : écrire l’algorithme en pseudo-code.</li><li><b>Vérification</b> : tester « à la main » avec une table de trace.</li><li><b>Codage</b> : traduire en Python.</li><li><b>Test / débogage</b> : exécuter, corriger, valider.</li></ol>
+<h4>Le rôle de Python</h4>
+<p>Un algorithme est indépendant du langage (Python, C, Java…). Python est <b>interprété</b> (exécuté ligne par ligne), <b>de haut niveau</b> (syntaxe proche du langage naturel), <b>multi-paradigme</b> (impératif, objet, fonctionnel) et <b>portable</b> (Windows, macOS, Linux). Environnements : console interactive, IDE (IDLE, Thonny, PyCharm, VS Code), notebook Jupyter.</p>
+<pre><i># Mon premier programme Python</i>
+print("Bonjour, bienvenue en algorithmique !")
+<i># Résultat : Bonjour, bienvenue en algorithmique !</i></pre>
+<h3>2. Types de données</h3>
+<div class="t"><table><tr><th>Type (algo)</th><th>Description</th><th>Exemple</th><th>Python</th></tr>
+<tr><td>Entier</td><td>Sans partie décimale</td><td>12, -5, 0</td><td><code>int</code></td></tr>
+<tr><td>Réel</td><td>Virgule flottante</td><td>3.14, -0.5</td><td><code>float</code></td></tr>
+<tr><td>Caractère</td><td>Un seul symbole</td><td>'a', '7', '?'</td><td><code>str</code> (longueur 1)</td></tr>
+<tr><td>Chaîne</td><td>Suite de caractères</td><td>"Bonjour"</td><td><code>str</code></td></tr>
+<tr><td>Booléen</td><td>Valeur logique</td><td>Vrai / Faux</td><td><code>bool</code> (True/False)</td></tr></table></div>
+<p><b>TAD (type abstrait de données)</b> : décrit par les opérations possibles, indépendamment de sa représentation en mémoire. Exemples : tableaux/listes, enregistrements, puis piles, files, arbres (chapitres suivants).</p>
+<h3>3. Variables et constantes</h3>
+<p>Une <b>variable</b> est un espace mémoire nommé dont la valeur peut changer. Elle a un <b>nom</b> (identificateur), un <b>type</b>, une <b>valeur</b> et une <b>adresse</b>.</p>
+<h4>Règles de nommage</h4>
+<ul><li>Commencer par une lettre ou « _ », jamais par un chiffre ;</li><li>lettres, chiffres, « _ » uniquement (pas d’espace) ;</li><li>différent des mots réservés (<code>if</code>, <code>for</code>, <code>print</code>…) ;</li><li>nom explicite (<code>moyenne</code> plutôt que <code>x</code>).</li></ul>
+<div class="g"><div><b>Pseudo-code</b><pre class="al">Algorithme Exemple
+Variables
+  age : Entier
+  moyenne : Réel
+  initiale : Caractère
+Début
+  age ← 20
+  moyenne ← 14.5
+  initiale ← 'A'
+Fin</pre></div><div><b>Python</b><pre>age = 20          <i># int</i>
+moyenne = 14.5    <i># float</i>
+initiale = 'A'    <i># str</i>
+print(age, moyenne, initiale)</pre></div></div>
+<div class="n">Python est à <b>typage dynamique</b> : le type n’est pas déclaré, il est déduit à l’affectation.</div>
+<p>Une <b>constante</b> a une valeur fixée une fois pour toutes. Python n’a pas de mot-clé dédié : par convention, on l’écrit en MAJUSCULES.</p>
+<pre class="al">Constante PI = 3.14
+Écrire("La valeur de PI est : ", PI)</pre>
+<pre>PI = 3.14
+print("La valeur de PI est :", PI)</pre>
+<h4>Opérateurs de base</h4>
+<div class="t"><table><tr><th>Catégorie</th><th>Opérateurs</th><th>Exemple</th></tr>
+<tr><td>Arithmétiques</td><td><code>+ − * / // % **</code></td><td><code>7 // 2 → 3</code>, <code>7 % 2 → 1</code>, <code>2 ** 3 → 8</code></td></tr>
+<tr><td>Comparaison</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td><code>5 &gt; 3 → True</code></td></tr>
+<tr><td>Logiques</td><td>et/and, ou/or, non/not</td><td><code>(5&gt;3) and (2&lt;4) → True</code></td></tr>
+<tr><td>Affectation</td><td>← (algo) / = (Python)</td><td><code>x ← 10</code> / <code>x = 10</code></td></tr></table></div>
+<h3>4. Construire un algorithme simple</h3>
+<pre class="al">Algorithme &lt;Nom&gt;
+Constantes   &lt;déclarations&gt;
+Variables    &lt;déclarations&gt;
+Début
+  &lt;instructions&gt;
+Fin</pre>
+<div class="t"><table><tr><th>Action</th><th>Pseudo-code</th><th>Python</th></tr><tr><td>Lecture</td><td><code>Lire(var)</code></td><td><code>var = input("...")</code></td></tr><tr><td>Écriture</td><td><code>Écrire(expr)</code></td><td><code>print(expr)</code></td></tr></table></div>
+<div class="w"><code>input()</code> renvoie <b>toujours une chaîne</b> (<code>str</code>) : convertir avec <code>int()</code> ou <code>float()</code> pour obtenir un nombre.</div>
+<h4>Exemple : le cercle</h4>
+<p><b>Analyse :</b> entrée <code>rayon</code> (Réel) ; sorties <code>perimetre</code>, <code>surface</code> (Réel) ; traitement : périmètre = 2×π×rayon, surface = π×rayon².</p>
+<div class="g"><div><pre class="al">Algorithme Cercle
+Constante PI = 3.14
+Variables
+  rayon, perimetre, surface : Réel
+Début
+  Écrire("Rayon du cercle : ")
+  Lire(rayon)
+  perimetre ← 2 * PI * rayon
+  surface ← PI * rayon * rayon
+  Écrire("Périmètre : ", perimetre)
+  Écrire("Surface : ", surface)
+Fin</pre></div><div><b>Table de trace (rayon = 5)</b><div class="t"><table><tr><th>Instruction</th><th>rayon</th><th>perim.</th><th>surface</th></tr><tr><td>Lire(rayon)</td><td>5</td><td>-</td><td>-</td></tr><tr><td>perimetre ←…</td><td>5</td><td>31.4</td><td>-</td></tr><tr><td>surface ←…</td><td>5</td><td>31.4</td><td>78.5</td></tr></table></div></div></div>
+<pre>PI = 3.14
+rayon = float(input("Entrez le rayon du cercle : "))
+perimetre = 2 * PI * rayon
+surface = PI * rayon * rayon
+print("Le périmètre est :", perimetre)   <i># 31.400000000000002</i>
+print("La surface est :", surface)       <i># 78.5</i></pre>
+<div class="ex"><h4>Exercices</h4><ol><li>Conversion Celsius → Fahrenheit : F = (C × 9/5) + 32.</li><li>Moyenne de deux notes.</li><li>Échanger a et b avec une variable <code>temp</code>.</li></ol></div>
+</section>
+
+<section id="c2">
+<span class="tag">CHAPITRE 2</span>
+<h2>Structures de contrôle</h2>
+<p class="obj">Maîtriser les instructions conditionnelles et les boucles de base.</p>
+<p>Jusqu’ici les algorithmes étaient séquentiels. Pour décider ou répéter, on utilise les <b>structures conditionnelles</b> (choisir un chemin selon une condition) et <b>itératives</b> (répéter un bloc).</p>
+<h3>Structures conditionnelles</h3>
+<h4>Simple : Si…Alors</h4>
+<div class="g"><div><pre class="al">Si &lt;condition&gt; Alors
+  &lt;instructions&gt;
+FinSi</pre></div><div><pre>nombre = float(input("Entrez un nombre : "))
+if nombre &gt; 0:
+    print("Ce nombre est positif.")</pre></div></div>
+<p>Le bloc indenté ne s’exécute que si la condition est vraie ; sans <code>Sinon</code>, rien ne se passe dans le cas contraire.</p>
+<h4>Composée : Si…Alors…Sinon</h4>
+<div class="g"><div><pre class="al">Si &lt;condition&gt; Alors
+  &lt;si vraie&gt;
+Sinon
+  &lt;si fausse&gt;
+FinSi</pre></div><div><pre>if nombre &gt;= 0:
+    print("Positif ou nul.")
+else:
+    print("Négatif.")</pre></div></div>
+<p>Un des deux blocs s’exécute <b>toujours</b> — jamais aucun, jamais les deux.</p>
+<h4>Imbriquée : SinonSi (<code>elif</code>)</h4>
+<pre>note = float(input("Note sur 20 : "))
+if note &gt;= 16:   print("Très bien")
+elif note &gt;= 14: print("Bien")
+elif note &gt;= 10: print("Passable")
+else:            print("Insuffisant")</pre>
+<div class="w"><b>L’ordre compte !</b> Tester <code>note &gt;= 10</code> en premier classerait tout le monde « Passable » : la première condition vraie stoppe les tests suivants.</div>
+<h4>Choix multiples : Selon…Cas</h4>
+<div class="g"><div><pre class="al">Selon &lt;variable&gt;
+  Cas valeur1 : &lt;instr.&gt;
+  Cas valeur2 : &lt;instr.&gt;
+  Autre cas : &lt;instr.&gt;
+FinSelon</pre></div><div><pre>jour = int(input("Jour (1-7) : "))
+if jour == 1:   print("Lundi")
+elif jour == 2: print("Mardi")
+else:           print("Autre jour")</pre></div></div>
+<p>Utile pour comparer une variable à des valeurs précises (pas des intervalles). Python propose <code>match/case</code> depuis la version 3.10.</p>
+<h3>Exemple guidé : la mention d’un étudiant</h3>
+<div class="t"><table><tr><th>Moyenne</th><th>Mention</th></tr><tr><td>≥ 16</td><td>Très bien</td></tr><tr><td>≥ 14 et &lt; 16</td><td>Bien</td></tr><tr><td>≥ 12 et &lt; 14</td><td>Assez bien</td></tr><tr><td>≥ 10 et &lt; 12</td><td>Passable</td></tr><tr><td>&lt; 10</td><td>Insuffisant</td></tr></table></div>
+<div class="g"><div><pre class="al">Algorithme Mention
+Variables moyenne : Réel
+Début
+  Écrire("Entrez la moyenne : ")
+  Lire(moyenne)
+  Si moyenne &gt;= 16 Alors Écrire("Mention : Très bien")
+  SinonSi moyenne &gt;= 14 Alors Écrire("Mention : Bien")
+  SinonSi moyenne &gt;= 12 Alors Écrire("Mention : Assez bien")
+  SinonSi moyenne &gt;= 10 Alors Écrire("Mention : Passable")
+  Sinon Écrire("Mention : Insuffisant")
+  FinSi
+Fin</pre></div><div><pre>moyenne = float(input("Entrez la moyenne : "))
+if moyenne &gt;= 16:   print("Mention : Très bien")
+elif moyenne &gt;= 14: print("Mention : Bien")
+elif moyenne &gt;= 12: print("Mention : Assez bien")
+elif moyenne &gt;= 10: print("Mention : Passable")
+else:               print("Mention : Insuffisant")</pre></div></div>
+<h3>Structures itératives</h3>
+<h4>Pour (nombre de répétitions connu)</h4>
+<div class="g"><div><pre class="al">Pour i de &lt;début&gt; à &lt;fin&gt; Faire
+  &lt;instructions&gt;
+FinPour</pre></div><div><pre>for i in range(1, 6):
+    print(i)     <i># 1, 2, 3, 4, 5</i></pre></div></div>
+<div class="w"><code>range(1, 6)</code> donne 1…5 : la borne de fin n’est <b>jamais incluse</b>. <code>range(6)</code> commence à 0 (= <code>range(0, 6)</code>).</div>
+<h4>Tant que (condition testée avant)</h4>
+<div class="g"><div><pre class="al">TantQue &lt;condition&gt; Faire
+  &lt;instructions&gt;
+FinTantQue</pre></div><div><pre>i = 1
+while i &lt;= 5:
+    print(i)
+    i = i + 1</pre></div></div>
+<div class="w"><b>Boucle infinie</b> si la condition ne devient jamais fausse (ex : oubli d’incrémenter <code>i</code>). Toujours vérifier qu’une variable de la condition change dans le bloc.</div>
+<h4>Répéter…Jusqu’à (condition testée après)</h4>
+<p>Le bloc s’exécute <b>au moins une fois</b> ; on continue jusqu’à ce que la condition devienne <i>vraie</i> (logique inversée).</p>
+<div class="g"><div><pre class="al">Répéter
+  &lt;instructions&gt;
+Jusqu'à &lt;condition&gt;</pre></div><div><pre>while True:
+    mdp = input("Mot de passe : ")
+    if mdp == "python2025":
+        break
+print("Accès autorisé.")</pre></div></div>
+<p>Python n’a pas de boucle Répéter…Jusqu’à native : on la simule avec <code>while True</code> + <code>break</code>.</p>
+<div class="t"><table><tr><th>Boucle</th><th>Quand l’utiliser</th><th>Test</th></tr><tr><td>Pour</td><td>Répétitions connues</td><td>Géré par le compteur</td></tr><tr><td>Tant que</td><td>Nombre inconnu</td><td>Avant chaque itération</td></tr><tr><td>Répéter…Jusqu’à</td><td>Au moins une exécution</td><td>Après chaque itération</td></tr></table></div>
+<h3>Exemple guidé : somme des N premiers entiers</h3>
+<div class="g"><div><pre class="al">Algorithme SommeN
+Variables n, i, somme : Entier
+Début
+  Lire(n)
+  somme ← 0
+  Pour i de 1 à n Faire
+    somme ← somme + i
+  FinPour
+  Écrire("Somme : ", somme)
+Fin</pre></div><div><pre>n = int(input("Entrez N : "))
+somme = 0
+for i in range(1, n + 1):
+    somme = somme + i
+print("La somme est :", somme)</pre></div></div>
+<p>Version <code>while</code> : <code>i = 1</code> ; <code>while i &lt;= n:</code> <code>somme = somme + i</code> ; <code>i = i + 1</code>.</p>
+<p><b>Trace (n = 4) :</b> i=1 → 1 | i=2 → 3 | i=3 → 6 | i=4 → 10. La condition <code>i&lt;=4</code> devient fausse quand i=5 → résultat <b>10</b>.</p>
+<div class="ex"><h4>Exercices</h4><ol><li>Pair ou impair.</li><li>Table de multiplication (1 à 10) d’un nombre saisi.</li><li>Plus grand de trois nombres (conditions imbriquées).</li><li>Diviseurs d’un entier : les lister et les compter.</li></ol></div>
+</section>
+
+<section id="c3">
+<span class="tag">CHAPITRE 3</span>
+<h2>Chaînes de caractères</h2>
+<p class="obj">Comprendre la nature des chaînes, leur stockage en mémoire et leur immutabilité.</p>
+<h3>1. Rappel</h3>
+<p>Une chaîne (<code>str</code>) est une suite ordonnée de caractères entre guillemets. Chaque caractère a une position numérotée à partir de <b>0</b> : <code>"Sami"</code> → S(0) a(1) m(2) i(3).</p>
+<h3>2. Indexation et slicing</h3>
+<pre>mot = "Python"
+print(mot[0])    <i># 'P'  (indice 0)</i>
+print(mot[2])    <i># 't'</i>
+print(mot[-1])   <i># 'n'  (dernier ; -2 = avant-dernier…)</i>
+
+print(mot[0:3])  <i># 'Pyt' (indices 0,1,2 — fin exclue)</i>
+print(mot[2:])   <i># 'thon'</i>
+print(mot[:2])   <i># 'Py'</i>
+print(mot[::-1]) <i># 'nohtyP' (inversée)</i></pre>
+<h3>3. Immutabilité</h3>
+<p>Une chaîne ne peut <b>pas</b> être modifiée caractère par caractère. Il faut créer une <b>nouvelle</b> chaîne.</p>
+<pre>mot = "Pyxhon"
+mot[2] = "t"                  <i># TypeError !</i>
+mot = mot[:2] + "t" + mot[3:] <i># 'Python' (nouvelle chaîne)</i></pre>
+<h3>4. Opérations et parcours</h3>
+<pre>nom_complet = "Ali" + " " + "Ben Salah"  <i># concaténation +</i>
+print("-" * 20)                            <i># répétition *</i>
+print(len("Bonjour"))                      <i># 7 (espaces comptés)</i></pre>
+<div class="g"><div><b>Parcours direct</b><pre>for lettre in mot:
+    print(lettre)</pre></div><div><b>Parcours par indice</b><pre>for i in range(len(mot)):
+    print(i, "-&gt;", mot[i])</pre></div></div>
+<p>Le parcours par indice sert quand on a besoin de la <b>position</b> du caractère.</p>
+<h3>5. Méthodes usuelles</h3>
+<div class="t"><table><tr><th>Méthode</th><th>Effet</th><th>Exemple</th></tr>
+<tr><td><code>.upper()</code> / <code>.lower()</code></td><td>Majuscules / minuscules</td><td><code>"abc".upper()</code> → 'ABC'</td></tr>
+<tr><td><code>.strip()</code></td><td>Supprime les espaces au bord</td><td><code>" ab ".strip()</code> → 'ab'</td></tr>
+<tr><td><code>.replace(a,b)</code></td><td>Remplace a par b</td><td><code>"chat".replace("c","r")</code></td></tr>
+<tr><td><code>.split(sep)</code></td><td>Découpe en liste</td><td><code>"a,b,c".split(",")</code></td></tr>
+<tr><td><code>.find(x)</code></td><td>Indice de la 1re occurrence</td><td><code>"Python".find("th")</code> → 2</td></tr>
+<tr><td><code>.count(x)</code></td><td>Compte les occurrences</td><td><code>"banane".count("a")</code> → 2</td></tr></table></div>
+<h4>Conversions</h4>
+<pre>texte = "J'ai " + str(20) + " ans"   <i># nombre → chaîne</i>
+nombre = int("42")                    <i># chaîne → entier</i>
+reel = float("3.14")                  <i># chaîne → réel</i></pre>
+<h3>6. Exemple : palindrome</h3>
+<p>Un palindrome se lit pareil dans les deux sens (« radar », « kayak »).</p>
+<div class="g"><div><pre class="al">Algorithme Palindrome
+Variables mot, mot_inverse : Chaîne
+Début
+  Écrire("Entrez un mot : ")
+  Lire(mot)
+  mot_inverse ← mot renversé
+  Si mot = mot_inverse Alors
+    Écrire("C'est un palindrome.")
+  Sinon
+    Écrire("Ce n'est pas un palindrome.")
+  FinSi
+Fin</pre></div><div><pre>mot = input("Entrez un mot : ")
+mot_inverse = mot[::-1]
+if mot == mot_inverse:
+    print("C'est un palindrome.")
+else:
+    print("Ce n'est pas un palindrome.")</pre></div></div>
+<div class="n"><code>mot[::-1]</code> parcourt la chaîne avec un pas de -1 : la façon la plus simple de l’inverser.</div>
+<div class="ex"><h4>Exercices</h4><ol><li>Compter les voyelles d’un mot.</li><li>Inverser l’ordre des mots d’une phrase.</li><li>Vérifier qu’un mot apparaît dans une phrase.</li></ol></div>
+</section>
+
+<section id="c4">
+<span class="tag">CHAPITRE 4</span>
+<h2>Structures de données de base</h2>
+<p class="obj">Différencier données statiques et dynamiques dans les algorithmes et en Python.</p>
+<div class="t"><table><tr><th>Structure statique</th><th>Structure dynamique</th></tr><tr><td>Taille fixée, ne change pas ; peu utilisée telle quelle en Python</td><td>Taille variable pendant l’exécution (ex : liste Python avec <code>append</code>, <code>remove</code>…)</td></tr></table></div>
+<h3>Les listes</h3>
+<p>Collection <b>ordonnée</b> et <b>modifiable</b> (mutable, contrairement aux chaînes). Indexation et slicing identiques aux chaînes.</p>
+<pre>notes = [12, 15, 9, 18, 14]
+mixte = [1, "deux", 3.0, True]   <i># types mélangés autorisé</i>
+notes[0] = 20                    <i># modification directe</i>
+print(notes[-1])                 <i># 14</i>
+print(notes[1:3])                <i># [15, 9]</i></pre>
+<div class="t"><table><tr><th>Méthode</th><th>Effet</th><th>Exemple</th></tr>
+<tr><td><code>.append(x)</code></td><td>Ajoute x à la fin</td><td><code>notes.append(16)</code></td></tr>
+<tr><td><code>.insert(i, x)</code></td><td>Insère x à la position i</td><td><code>notes.insert(0, 20)</code></td></tr>
+<tr><td><code>.remove(x)</code></td><td>Supprime la 1re occurrence de x</td><td><code>notes.remove(9)</code></td></tr>
+<tr><td><code>.pop(i)</code></td><td>Supprime et renvoie l’élément i</td><td><code>notes.pop(0)</code></td></tr>
+<tr><td><code>.sort()</code></td><td>Trie (croissant)</td><td><code>notes.sort()</code></td></tr>
+<tr><td><code>len(liste)</code></td><td>Nombre d’éléments</td><td><code>len(notes)</code></td></tr></table></div>
+<h4>Listes multidimensionnelles (matrices)</h4>
+<pre>matrice = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+print(matrice[1][2])   <i># 6 (ligne 1, colonne 2)</i></pre>
+<h3>Les enregistrements</h3>
+<p>Regroupent des champs <b>nommés</b> de types différents décrivant une même entité.</p>
+<div class="g"><div><pre class="al">Type Etudiant = Enregistrement
+  nom : Chaîne
+  age : Entier
+  moyenne : Réel
+FinEnregistrement</pre></div><div><pre><i># simulé par un dictionnaire</i>
+etudiant = {"nom": "Sami", "age": 20,
+            "moyenne": 14.5}
+print(etudiant["nom"])</pre></div></div>
+<h3>Les dictionnaires</h3>
+<p>Paires <b>clé:valeur</b> (clés uniques) ; accès par la clé, pas par la position.</p>
+<pre>capitales = {"Tunisie": "Tunis", "France": "Paris", "Italie": "Rome"}
+print(capitales["Tunisie"])        <i># 'Tunis'</i>
+capitales["Maroc"] = "Rabat"       <i># ajoute / modifie</i>
+"France" in capitales              <i># True</i>
+for pays, capitale in capitales.items():
+    print(pays, "-&gt;", capitale)</pre>
+<p><code>.keys()</code> / <code>.values()</code> renvoient les clés / valeurs ; <code>.items()</code> renvoie des paires (clé, valeur) qu’on déballe dans deux variables.</p>
+<h3>Les ensembles (sets)</h3>
+<p>Collection <b>non ordonnée</b> d’éléments <b>uniques</b> — idéale pour éliminer les doublons.</p>
+<pre>nombres = {1, 2, 2, 3, 3, 3}
+print(nombres)        <i># {1, 2, 3}</i>
+voyelles.add("y")  <i># .add(x) / .remove(x)</i>
+{1,2} | {2,3}         <i># union → {1,2,3}</i>
+{1,2} &amp; {2,3}         <i># intersection → {2}</i></pre>
+<h4>Synthèse comparative</h4>
+<div class="t"><table><tr><th>Structure</th><th>Ordonnée ?</th><th>Modifiable ?</th><th>Doublons ?</th><th>Accès</th></tr>
+<tr><td>Liste</td><td>Oui</td><td>Oui</td><td>Oui</td><td>Par indice</td></tr>
+<tr><td>Dictionnaire</td><td>Oui (Python ≥ 3.7)</td><td>Oui</td><td>Clés uniques</td><td>Par clé</td></tr>
+<tr><td>Ensemble</td><td>Non</td><td>Oui</td><td>Non</td><td>Test <code>in</code></td></tr></table></div>
+<h3>Exemple : carnet de notes d’une classe</h3>
+<pre>notes = {}
+n = int(input("Combien d'étudiants ? "))
+for i in range(n):
+    nom = input("Nom de l'étudiant : ")
+    note = float(input("Sa note : "))
+    notes[nom] = note
+total = 0
+for nom, note in notes.items():
+    print(nom, ":", note)
+    total = total + note
+print("Moyenne de la classe :", total / len(notes))</pre>
+<div class="ex"><h4>Exercices</h4><ol><li>Plus grande valeur de 5 nombres lus (fonction <code>max</code>).</li><li>Éliminer les doublons d’une liste avec un ensemble.</li><li>Compter les occurrences de chaque mot d’un texte avec un dictionnaire.</li></ol></div>
+</section>
+
+<section id="c5">
+<span class="tag">CHAPITRE 5</span>
+<h2>Modularité et fonctions</h2>
+<p class="obj">Apprendre à structurer et organiser un programme.</p>
+<h3>Pourquoi la modularité ?</h3>
+<p>Découper un problème complexe en sous-problèmes, chacun résolu par un module (fonction) : <b>lisibilité</b> (le nom dit ce qu’elle fait), <b>réutilisation</b> (écrire une fois, appeler partout), <b>maintenance</b> (corriger à un seul endroit), <b>test</b> (vérifier séparément).</p>
+<div class="n"><b>Une fonction = UNE tâche précise.</b> Si on ne peut pas la résumer en une phrase, elle est trop grosse : la découper.</div>
+<h3>Procédure et fonction</h3>
+<p>Une <b>procédure</b> exécute une tâche ; une <b>fonction</b> calcule et renvoie une valeur avec <code>Retourner</code>.</p>
+<div class="g"><div><pre class="al">Procédure Saluer()
+Début
+  Écrire("Bonjour !")
+Fin
+
+Fonction Carre(x : Entier) : Entier
+Début
+  Retourner x * x
+Fin
+
+Saluer()
+resultat ← Carre(5)   { 25 }</pre></div><div><pre>def carre(x):
+    return x * x
+
+resultat = carre(5)   <i># appel</i>
+print(resultat)       <i># 25</i></pre></div></div>
+<p>Le corps est indenté ; définir une fonction ne l’exécute pas, il faut l’<b>appeler</b>. <b>Paramètre</b> = variable de la définition (<code>x</code>) ; <b>argument</b> = valeur donnée à l’appel (<code>5</code>).</p>
+<h3>Les paramètres</h3>
+<pre>def presenter(nom, age):
+    print(nom, "a", age, "ans")
+presenter("Sami", 19)            <i># par position</i>
+presenter(age=20, nom="Leila")   <i># par nom (ordre libre)</i>
+
+def puissance(x, n=2):           <i># n a une valeur par défaut</i>
+    return x ** n
+print(puissance(5))      <i># 25</i>
+print(puissance(2, 10))  <i># 1024</i></pre>
+<div class="w">Le nombre d’arguments doit correspondre aux paramètres obligatoires. Les paramètres avec valeur par défaut se placent <b>après</b> les obligatoires. Une liste passée en argument peut être modifiée par la fonction (objet mutable, ch. 4).</div>
+<h3>La valeur de retour</h3>
+<pre>def min_max(liste):
+    return min(liste), max(liste)
+petit, grand = min_max([12, 7, 18, 9])   <i># 7 18</i>
+
+def afficher(x):
+    print(x)          <i># affiche mais ne renvoie rien</i>
+r = afficher(3)
+print(r)              <i># None</i></pre>
+<p>Sans <code>return</code>, la fonction renvoie <code>None</code> (équivalent d’une procédure).</p>
+<div class="g"><div><b>print</b><br>Affiche à l’écran ; la valeur est perdue pour le programme.</div><div><b>return</b><br>Renvoie la valeur au programme appelant ; réutilisable dans un calcul.</div></div>
+<div class="n"><b>Règle d’or :</b> les fonctions calculent et renvoient ; le programme principal affiche.</div>
+<h3>Portée des variables</h3>
+<p><b>Locale</b> : créée dans une fonction, disparaît à sa fin. <b>Globale</b> : créée hors de toute fonction, visible partout (en lecture).</p>
+<pre>def f():
+    y = 10
+    print(y)
+f()          <i># 10</i>
+print(y)     <i># NameError : y n'existe pas ici</i>
+
+x = 5
+def g():
+    x = 99   <i># nouvelle variable LOCALE (masquage)</i>
+    print(x)
+g()          <i># 99</i>
+print(x)     <i># 5</i>
+
+compteur = 0
+def incrementer():
+    global compteur
+    compteur = compteur + 1
+incrementer(); incrementer()
+print(compteur)   <i># 2</i></pre>
+<div class="w">Évitez <code>global</code> : préférez paramètres + <code>return</code>.</div>
+<h3>Les modules</h3>
+<p>Un module = un fichier <code>.py</code> réutilisable.</p>
+<pre>import math              <i># math.sqrt(16) → 4.0</i>
+from math import sqrt    <i># sqrt(9)</i>
+import math as m         <i># m.sqrt(9)</i>
+
+<i># outils.py</i>
+def est_pair(n):
+    return n % 2 == 0
+<i># principal.py</i>
+import outils
+print(outils.est_pair(8))   <i># True</i></pre>
+<h3>Bonnes pratiques</h3>
+<ul><li>Noms clairs (<code>calculer_moyenne</code>, <code>est_premier</code>) ; une fonction = une tâche ;</li><li>docstring pour documenter ; séparer calcul et affichage ; tester avant d’utiliser ;</li><li>structure type : <b>1. imports → 2. fonctions → 3. <code>main()</code> → 4. appel de <code>main()</code></b>.</li></ul>
+<pre>def est_pair(n):
+    """Retourne True si n est pair."""
+    return n % 2 == 0
+assert est_pair(4) == True
+assert est_pair(7) == False
+assert est_pair(0) == True</pre>
+<h3>Exemple : moyenne et mention</h3>
+<pre>def moyenne(notes):
+    return sum(notes) / len(notes)
+
+def mention(m):
+    if m &gt;= 16: return "Très bien"
+    elif m &gt;= 14: return "Bien"
+    elif m &gt;= 12: return "Assez bien"
+    elif m &gt;= 10: return "Passable"
+    else: return "Ajourné"
+
+def main():
+    notes = saisir_notes(5)   <i># lit n notes, renvoie la liste</i>
+    m = moyenne(notes)
+    print("Moyenne :", round(m, 2))
+    print("Mention :", mention(m))
+main()</pre>
+<p>Avec 12, 15, 9, 18, 14 → <b>Moyenne : 13.6 · Mention : Assez bien</b>.</p>
+<h3>Ce qu’il faut retenir</h3>
+<div class="t"><table><tr><th>Thème</th><th>À retenir</th></tr>
+<tr><td>Fonction</td><td><code>def nom(parametres): ... return resultat</code> — une tâche, un nom explicite</td></tr>
+<tr><td>Paramètres</td><td>Positionnels, nommés, avec valeur par défaut</td></tr>
+<tr><td>Retour</td><td><code>return</code> renvoie un résultat ; sans <code>return</code> → <code>None</code></td></tr>
+<tr><td>Portée</td><td>Locale dans la fonction, globale en dehors ; éviter <code>global</code></td></tr>
+<tr><td>Module</td><td>Fichier <code>.py</code> réutilisable, utilisé avec <code>import</code></td></tr>
+<tr><td>Bonnes pratiques</td><td>Nommage, docstring, <code>assert</code>, fonction <code>main()</code></td></tr></table></div>
+<div class="ex"><h4>Exercices</h4><ol><li><code>est_premier(n)</code> : afficher les premiers de 1 à 50.</li><li><code>factorielle(n)</code> avec docstring et 3 tests <code>assert</code>.</li><li>Module <code>geometrie.py</code> (aires, périmètre) importé par <code>principal.py</code>.</li></ol></div>
+</section>
+
+<section id="c6">
+<span class="tag">CHAPITRE 6</span>
+<h2>Fichiers et manipulation de données simples</h2>
+<p class="obj">Lire, écrire et traiter des données textuelles simples.</p>
+<h3>1. Pourquoi des fichiers ?</h3>
+<p>Les variables vivent en mémoire vive : tout est perdu à la fin du programme.</p>
+<div class="g"><div><b>Persistance</b><br>Les données survivent à l’arrêt.</div><div><b>Volume</b><br>Plus de données qu’au clavier.</div><div><b>Échange</b><br>Un programme écrit, un autre (ou Excel) lit.</div></div>
+<p>Un <b>fichier texte</b> = des caractères organisés en lignes ; chaque ligne finit par un caractère invisible de fin de ligne : <code>\n</code> en Python.</p>
+<h3>2. Ouverture et fermeture</h3>
+<pre>f = open("notes.txt", "w", encoding="utf-8")   <i># ouverture en écriture</i>
+f.write("Sami;12\n")
+f.write("Leila;15\n")
+f.close()                                      <i># fermeture</i></pre>
+<p><code>open(nom, mode, encoding="utf-8")</code> renvoie un objet fichier ; l’encodage évite les problèmes d’accents. Schéma constant : <b>ouvrir → traiter → fermer</b>.</p>
+<h4>Notations algorithmiques</h4>
+<div class="t"><table><tr><th>Notation</th><th>Signification</th></tr>
+<tr><td><code>f : Fichier</code></td><td>Variable désignant un fichier</td></tr>
+<tr><td><code>Ouvrir(f, "nom.txt", Mode)</code></td><td>Ouvre ; Mode = Lecture, Écriture ou Ajout</td></tr>
+<tr><td><code>Fermer(f)</code></td><td>Ferme le fichier</td></tr>
+<tr><td><code>LireLigne(f, ligne)</code></td><td>Lit la ligne suivante (sans fin de ligne)</td></tr>
+<tr><td><code>EcrireLigne(f, texte)</code></td><td>Écrit texte suivi d’une fin de ligne</td></tr>
+<tr><td><code>FinDeFichier(f)</code></td><td>Vrai quand toutes les lignes sont lues</td></tr>
+<tr><td><code>Existe("nom.txt")</code></td><td>Vrai si le fichier existe</td></tr>
+<tr><td><code>Position(ch, c)</code></td><td>Rang de la 1re occurrence de c (0 si absent)</td></tr>
+<tr><td><code>SousChaîne(ch, début, long)</code></td><td>Extrait <i>long</i> caractères à partir du rang <i>début</i></td></tr>
+<tr><td><code>Valeur(ch)</code> / <code>Texte(x)</code></td><td>Chaîne → nombre / nombre → chaîne</td></tr></table></div>
+<pre class="al">Algorithme EcrireNotes
+Variables f : Fichier
+Début
+  Ouvrir(f, "notes.txt", Écriture)
+  EcrireLigne(f, "Sami;12")
+  EcrireLigne(f, "Leila;15")
+  Fermer(f)
+Fin</pre>
+<h4><code>with</code> : fermeture automatique</h4>
+<pre>with open("notes.txt", "r", encoding="utf-8") as f:
+    contenu = f.read()
+<i># ici, le fichier est déjà fermé</i></pre>
+<div class="n">Toujours préférer <code>with … as f</code> : fermé même en cas d’erreur, plus sûr qu’un <code>close()</code> oublié.</div>
+<h3>3. Lecture</h3>
+<p>Contenu exemple : <code>Sami;12</code> / <code>Leila;15</code> / <code>Omar;9</code>.</p>
+<div class="t"><table><tr><th>Méthode</th><th>Renvoie</th><th>Résultat</th></tr>
+<tr><td><code>f.read()</code></td><td>Tout le contenu (une chaîne)</td><td><code>'Sami;12\nLeila;15\nOmar;9\n'</code></td></tr>
+<tr><td><code>f.readline()</code></td><td>La ligne suivante</td><td><code>'Sami;12\n'</code></td></tr>
+<tr><td><code>f.readlines()</code></td><td>Liste de toutes les lignes</td><td><code>['Sami;12\n', 'Leila;15\n', ...]</code></td></tr>
+<tr><td><code>for ligne in f</code></td><td>Parcours ligne par ligne</td><td>une ligne par tour</td></tr></table></div>
+<pre>with open("notes.txt", encoding="utf-8") as f:
+    for ligne in f:
+        ligne = ligne.strip()          <i># retire \n</i>
+        nom, note = ligne.split(";")
+        print(nom, "-&gt;", float(note))   <i># Sami -&gt; 12.0 ...</i></pre>
+<p>Chaîne de traitement : <code>strip()</code> → <code>split(";")</code> → <code>float()</code> (ch. 3).</p>
+<div class="w">Un fichier ne se relit pas deux fois de suite sans le rouvrir : après <code>f.read()</code>, le curseur est à la fin et un second <code>read()</code> renvoie une chaîne vide.</div>
+<pre class="al">Algorithme AfficherFichier
+Variables f : Fichier ; ligne : Chaîne
+Début
+  Ouvrir(f, "notes.txt", Lecture)
+  TantQue NON FinDeFichier(f) Faire
+    LireLigne(f, ligne)
+    Écrire(ligne)
+  FinTantQue
+  Fermer(f)
+Fin</pre>
+<p><b>Table de trace :</b> Tour 1 : ligne = <code>Sami;12</code> · Tour 2 : ligne = <code>Leila;15</code> · Tour 3 : ligne = <code>Omar;9</code> · puis <code>FinDeFichier(f)</code> = Vrai : on sort.</p>
+<p>En algorithmique, <code>LireLigne</code> ne renvoie pas le <code>\n</code> final : pas de <code>strip()</code> nécessaire.</p>
+<h4>Si le fichier n’existe pas</h4>
+<div class="g"><div><b>Python : on essaie</b><pre>try:
+    f = open("absent.txt", encoding="utf-8")
+except FileNotFoundError:
+    print("Fichier introuvable")</pre></div><div><b>Algorithme : on vérifie avant</b><pre class="al">Si NON Existe("absent.txt") Alors
+  Écrire("Fichier introuvable")
+Sinon
+  Ouvrir(f, "absent.txt", Lecture)
+  { traitement }
+  Fermer(f)
+FinSi</pre></div></div>
+<h3>4. Écriture</h3>
+<div class="g"><div><pre>with open("resultats.txt", "w",
+          encoding="utf-8") as f:
+    nom = "Sami"
+    note = 12.5
+    f.write(nom + ";" + str(note) + "\n")
+    f.write("Leila;15\n")</pre></div><div><pre class="al">Ouvrir(f, "resultats.txt", Écriture)
+nom ← "Sami"
+note ← 12.5
+EcrireLigne(f, nom + ";" + Texte(note))
+EcrireLigne(f, "Leila;15")
+Fermer(f)</pre></div></div>
+<div class="e"><b>Python :</b> <code>f.write(12)</code> plante → <code>f.write(str(12))</code> ; oublier <code>\n</code> → tout sur une ligne. <b>Algo :</b> oublier <code>Texte()</code> pour un nombre ; oublier <code>Fermer(f)</code>. Écrire dans un fichier ouvert en lecture → ouvrir en <code>"w"</code> ou <code>"a"</code>.</div>
+<h3>5. Modes d’ouverture</h3>
+<div class="t"><table><tr><th>Algo</th><th>Python</th><th>Comportement</th><th>Fichier absent</th></tr>
+<tr><td>Lecture</td><td><code>"r"</code></td><td>Lit (mode par défaut)</td><td>Erreur</td></tr>
+<tr><td>Écriture</td><td><code>"w"</code></td><td>Écrit ; <b>EFFACE</b> l’existant</td><td>Créé</td></tr>
+<tr><td>Ajout</td><td><code>"a"</code></td><td>Ajoute à la fin, sans rien effacer</td><td>Créé</td></tr></table></div>
+<pre>with open("notes.txt", "a", encoding="utf-8") as f:
+    f.write("Omar;9\n")        <i># Algo : Ouvrir(f,"notes.txt",Ajout) ; EcrireLigne(f,"Omar;9")</i></pre>
+<div class="w">Écriture / <code>"w"</code> détruit les données existantes.</div>
+<h3>6. Le format CSV</h3>
+<p>Fichier texte pour données en tableau : une ligne par <b>enregistrement</b>, champs séparés par un caractère (<code>;</code> ou <code>,</code>) ; la 1re ligne est l’<b>en-tête</b>. Lu par Excel et les tableurs.</p>
+<pre>nom;note
+Sami;12
+Leila;15
+Omar;9
+Yosra;17</pre>
+<p>Deux façons : à la main (<code>strip()</code> + <code>split(";")</code>) ou avec le module <code>csv</code>.</p>
+<pre>import csv
+with open("etudiants.csv", encoding="utf-8", newline="") as f:
+    lecteur = csv.reader(f, delimiter=";")
+    entete = next(lecteur)      <i># saute l'en-tête</i>
+    for ligne in lecteur:
+        print(ligne)            <i># ['Sami', '12'] ...</i>
+
+with open("sortie.csv", "w", encoding="utf-8", newline="") as f:
+    ecrivain = csv.writer(f, delimiter=";")
+    ecrivain.writerow(["nom", "note"])
+    ecrivain.writerow(["Sami", 12])</pre>
+<div class="w">Toutes les valeurs lues sont des <b>chaînes</b> : convertir avec <code>int()</code> / <code>float()</code>.</div>
+<h4>Découper une ligne CSV en algorithmique</h4>
+<pre class="al">p ← Position(ligne, ";")
+nom ← SousChaîne(ligne, 1, p - 1)
+reste ← SousChaîne(ligne, p + 1, Longueur(ligne) - p)
+note ← Valeur(reste)
+
+{ ligne = "Sami;12" : p = 5 ; nom = "Sami" ; reste = "12" ; note = 12 }</pre>
+<p>Équivalent Python : <code>nom, note = ligne.split(";")</code> puis <code>float(note)</code>.</p>
+<h3>7. Traitement séquentiel</h3>
+<p>Schéma : <b>initialiser → traiter ligne par ligne → conclure</b>. Schémas courants : <b>accumulation</b> (somme, moyenne), <b>extremum</b> (meilleure note), <b>filtrage</b> (écrire les admis).</p>
+<pre class="al">total ← 0 ; compteur ← 0
+Ouvrir(f, "notes.txt", Lecture)
+TantQue NON FinDeFichier(f) Faire
+  LireLigne(f, ligne)
+  p ← Position(ligne, ";")
+  reste ← SousChaîne(ligne, p + 1, Longueur(ligne) - p)
+  total ← total + Valeur(reste)
+  compteur ← compteur + 1
+FinTantQue
+Fermer(f)
+Écrire("Moyenne : ", total / compteur)</pre>
+<div class="n">Bonne pratique : stocker les données lues dans des tableaux (<code>Noms[i]</code>, <code>Notes[i]</code>) puis les traiter avec des boucles <code>Pour</code> (ch. 4).</div>
+<h3>8. Exemple guidé : gestion des notes</h3>
+<p>Fichier <code>etudiants.csv</code> : <code>nom;note | Sami;12 | Leila;15 | Omar;9 | Yosra;17</code></p>
+<h4>Algorithme</h4>
+<pre class="al">Algorithme GestionNotes
+Variables
+  Noms : Tableau[1..100] de Chaîne
+  Notes : Tableau[1..100] de Réel
+  f : Fichier ; ligne, reste : Chaîne
+  n, i, p, imax : Entier ; total : Réel
+Début
+  { 1. Lecture du fichier dans les tableaux }
+  Ouvrir(f, "etudiants.csv", Lecture)
+  LireLigne(f, ligne)                 { saute l'en-tête }
+  n ← 0
+  TantQue NON FinDeFichier(f) Faire
+    LireLigne(f, ligne)
+    Si Longueur(ligne) &gt; 0 Alors
+      n ← n + 1
+      p ← Position(ligne, ";")
+      Noms[n] ← SousChaîne(ligne, 1, p - 1)
+      reste ← SousChaîne(ligne, p + 1, Longueur(ligne) - p)
+      Notes[n] ← Valeur(reste)
+    FinSi
+  FinTantQue
+  Fermer(f)
+
+  { 2. Moyenne et meilleur étudiant }
+  total ← 0 ; imax ← 1
+  Pour i de 1 à n Faire
+    total ← total + Notes[i]
+    Si Notes[i] &gt; Notes[imax] Alors imax ← i FinSi
+  FinPour
+  Écrire("Nombre d'étudiants : ", n)
+  Écrire("Moyenne : ", total / n)
+  Écrire("Meilleur : ", Noms[imax], " ", Notes[imax])
+
+  { 3. Écriture des admis }
+  Ouvrir(f, "admis.csv", Écriture)
+  Pour i de 1 à n Faire
+    Si Notes[i] &gt;= 10 Alors
+      EcrireLigne(f, Noms[i] + ";" + Texte(Notes[i]))
+    FinSi
+  FinPour
+  Fermer(f)
+Fin</pre>
+<h4>Python</h4>
+<pre>def lire_etudiants(nom_fichier):
+    etudiants = []
+    with open(nom_fichier, encoding="utf-8") as f:
+        f.readline()                 <i># saute l'en-tête</i>
+        for ligne in f:
+            ligne = ligne.strip()
+            if ligne != "":
+                nom, note = ligne.split(";")
+                etudiants.append((nom, float(note)))
+    return etudiants
+
+def moyenne(etudiants):
+    total = 0
+    for nom, note in etudiants:
+        total = total + note
+    return total / len(etudiants)
+
+def meilleur(etudiants):
+    best = etudiants[0]
+    for e in etudiants:
+        if e[1] &gt; best[1]:
+            best = e
+    return best
+
+def ecrire_admis(etudiants, nom_fichier):
+    with open(nom_fichier, "w", encoding="utf-8") as f:
+        for nom, note in etudiants:
+            if note &gt;= 10:
+                f.write(nom + ";" + str(note) + "\n")
+
+def main():
+    etudiants = lire_etudiants("etudiants.csv")
+    print("Nombre d'étudiants :", len(etudiants))
+    print("Moyenne :", moyenne(etudiants))
+    nom, note = meilleur(etudiants)
+    print("Meilleur :", nom, note)
+    ecrire_admis(etudiants, "admis.csv")
+main()</pre>
+<div class="t"><table><tr><th>Affichage</th><th>admis.csv</th></tr><tr><td>Nombre d’étudiants : 4<br>Moyenne : 13.25<br>Meilleur : Yosra 17.0</td><td>Sami;12.0<br>Leila;15.0<br>Yosra;17.0</td></tr></table></div>
+<p>Schémas utilisés : extremum (<code>imax</code>), accumulation (<code>total</code>), filtrage (<code>Notes[i] &gt;= 10</code>).</p>
+<div class="ex"><h4>Exercices (algorithme puis Python)</h4><ol><li><b>Journal de bord</b> : saisir des phrases jusqu’à « fin » et les ajouter (mode <code>"a"</code>) à <code>journal.txt</code>.</li><li><b>Statistiques</b> : lire <code>temperatures.txt</code> → nombre de valeurs, min, max, moyenne ; gérer le fichier absent.</li><li><b>Filtrer un CSV</b> : créer <code>mentions.csv</code> (nom, note, mention) depuis <code>etudiants.csv</code> avec le module <code>csv</code>.</li></ol></div>
+<h3>Synthèse</h3>
+<div class="t"><table><tr><th>Thème</th><th>Algo</th><th>Python</th></tr>
+<tr><td>Ouverture</td><td><code>Ouvrir(f, nom, Mode)</code> … <code>Fermer(f)</code></td><td><code>with open(nom, mode, encoding="utf-8") as f</code></td></tr>
+<tr><td>Lecture</td><td><code>TantQue NON FinDeFichier(f)</code> + <code>LireLigne</code></td><td><code>for ligne in f</code> ; <code>strip()</code></td></tr>
+<tr><td>Écriture</td><td><code>EcrireLigne(f, texte)</code></td><td><code>f.write(texte + "\n")</code> ; <code>str()</code></td></tr>
+<tr><td>Modes</td><td>Lecture / Écriture (efface !) / Ajout</td><td><code>"r"</code> / <code>"w"</code> / <code>"a"</code></td></tr>
+<tr><td>CSV</td><td><code>Position</code>, <code>SousChaîne</code>, <code>Valeur</code></td><td>module <code>csv</code> ou <code>split(";")</code></td></tr></table></div>
+</section>
+</main>
+<footer>Résumé basé sur les cours d’Afef Mabrouk — Algorithmique & Programmation Python, STIC-L1</footer>
+</body>
+</html>
